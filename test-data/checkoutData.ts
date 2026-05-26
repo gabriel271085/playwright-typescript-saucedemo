@@ -1,5 +1,5 @@
 export const checkoutData = {
-    standarUserInformation: {
+    standardUserInformation: {
         firstName: 'Gabriel',
         lastName: 'Cayoja',
         postalCode: '12345'

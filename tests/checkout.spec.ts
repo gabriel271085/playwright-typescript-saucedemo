@@ -1,66 +1,80 @@
-import {test} from '@playwright/test';
-import {LoginPage} from "../pages/LoginPage";
-import {InventoryPage} from "../pages/InventoryPage";
-import {CartPage} from "../pages/CartPage";
-import {CheckoutInformationPage} from "../pages/CheckoutInformationPage";
-import {CheckoutOverviewPage} from "../pages/CheckoutOverviewPage";
+import {test} from '../fixtures/testFixtures';
 import {CheckoutCompletePage} from "../pages/CheckoutCompletePage";
 import {users} from "../test-data/users";
 import {products} from "../test-data/products";
 import {checkoutData} from "../test-data/checkoutData";
 
-console.log('CheckoutCompletePage import:', CheckoutCompletePage);
+test.describe('Checkout Flow', () =>{
 
-test.describe('Checkout Information', () =>{
+    test('standard user should complete checkout successfully', async ({loginPage, inventoryPage, cartPage, checkoutCompletePage, checkoutInformationPage, checkoutOverviewPage}) =>{
 
-    test('standard user should be able to fill checkout information form', async ({page}) =>{
+        await test.step('User logs in successfully', async () => {
 
+            await loginPage.goto();
+            await loginPage.login(
+                users.standardUser.username,
+                users.standardUser.password
+            );
 
-        const loginPage = new LoginPage(page);
-        const inventoryPage = new InventoryPage(page);
-        const cartPage = new CartPage(page);
-        const checkoutInformationPage = new CheckoutInformationPage(page);
-        const checkoutOverviewPage = new CheckoutOverviewPage(page);
-        const checkoutCompletePage = new CheckoutCompletePage(page);
+            await inventoryPage.expectInventoryPageIsDisplayed();
 
+        });
 
-        await loginPage.goto();
-        await loginPage.login(
-            users.standardUser.username,
-            users.standardUser.password
-        );
+        await test.step('User adds two products to the cart', async () =>{
+        
+            await inventoryPage.addProductToCart(products.backpack.name);
+            await inventoryPage.addProductToCart(products.bikeLight.name);
 
-        await inventoryPage.expectInventoryPageIsDisplayed();
-        await inventoryPage.addProductToCart(products.backpack.name);
-        await inventoryPage.addProductToCart(products.bikeLight.name);
-        await inventoryPage.openCart();
+        })
+       
+        await test.step('User reviews selected products in the cart', async () =>{
+            
+            await inventoryPage.openCart();
+        
+            await cartPage.expectCartPageIsDisplayed();
+            await cartPage.expectProductToBeDisplayed(products.backpack.name);
+            await cartPage.expectProductToBeDisplayed(products.bikeLight.name);
+            await cartPage.expectCartItemCount(2);
 
-        await cartPage.expectCartPageIsDisplayed();
-        await cartPage.expectProductToBeDisplayed(products.backpack.name);
-        await cartPage.expectProductToBeDisplayed(products.bikeLight.name);
-        await cartPage.expectCartItemCount(2);
-        await cartPage.checkout();
+        })
 
-        await checkoutInformationPage.expectCheckoutInformationPageIsDisplayed();
-        await checkoutInformationPage.fillCheckoutInformationForm(
-            checkoutData.standarUserInformation.firstName,
-            checkoutData.standarUserInformation.lastName,
-            checkoutData.standarUserInformation.postalCode
-        );
-        await checkoutInformationPage.clickContinueButton();
+        await test.step('User fills checkout information', async ()=>{
 
-        await checkoutOverviewPage.expectCheckoutOverviewPageIsDisplayed();
-        await checkoutOverviewPage.expectProductToBeDisplayed(products.backpack.name)
-        await checkoutOverviewPage.expectProductToBeDisplayed(products.bikeLight.name)
-        await checkoutOverviewPage.expectPaymentSummaryIsDisplayed ();
-        await checkoutOverviewPage.finishCheckout();
+            await cartPage.checkout();
 
-        await checkoutCompletePage.expectCheckoutCompletePageIsDisplayed();
-        await checkoutCompletePage.backHome()
-        await inventoryPage.expectInventoryPageIsDisplayed();
+            await checkoutInformationPage.expectCheckoutInformationPageIsDisplayed();
+            await checkoutInformationPage.fillCheckoutInformationForm(
+            checkoutData.standardUserInformation.firstName,
+            checkoutData.standardUserInformation.lastName,
+            checkoutData.standardUserInformation.postalCode
+            );
 
+        })
+        
+        await test.step('User reviews checkout overview', async ()=>{
 
+            await checkoutInformationPage.clickContinueButton();
 
+            await checkoutOverviewPage.expectCheckoutOverviewPageIsDisplayed();
+            await checkoutOverviewPage.expectProductToBeDisplayed(products.backpack.name)
+            await checkoutOverviewPage.expectProductToBeDisplayed(products.bikeLight.name)
+            await checkoutOverviewPage.expectPaymentSummaryIsDisplayed ();
+        })
+        
+        await test.step('User completes checkout', async ()=>{
+        
+            await checkoutOverviewPage.finishCheckout();
+
+            await checkoutCompletePage.expectCheckoutCompletePageIsDisplayed();
+
+        })
+
+        await test.step('User returns to the inventory page', async ()=>{
+        
+            await checkoutCompletePage.backHome()
+            await inventoryPage.expectInventoryPageIsDisplayed();
+        })
+        
 
     })
 

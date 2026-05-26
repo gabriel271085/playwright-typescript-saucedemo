@@ -1,15 +1,11 @@
-import {test} from '@playwright/test';
-import {LoginPage} from "../pages/LoginPage";
-import {InventoryPage} from "../pages/InventoryPage";
+import {test} from '../fixtures/testFixtures';
 import {users} from "../test-data/users";
 import {products} from "../test-data/products";
 
 test.describe('Saucedemo Inventory', () => {
 
-    test('standar user should add a product to the cart', async ({page}) => {
-        const loginPage = new LoginPage(page);
-        const inventoryPage = new InventoryPage(page);
-
+    test('standar user should add a product to the cart', async ({loginPage, inventoryPage}) => {
+       
         await loginPage.goto();
         await loginPage.login(
             users.standardUser.username,

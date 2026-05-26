@@ -1,4 +1,4 @@
-import {test} from '@playwright/test';
+import {test} from '../fixtures/testFixtures';
 import {LoginPage} from "../pages/LoginPage";
 import {CartPage} from "../pages/CartPage";
 import {InventoryPage} from "../pages/InventoryPage";
@@ -7,11 +7,7 @@ import {products} from "../test-data/products";
 
 test.describe('Cart Functionality', () => {
 
-    test('standard user should see selected products in the cart', async ({page}) =>{
-
-        const loginPage = new LoginPage(page);
-        const inventoryPage = new InventoryPage(page);
-        const cartPage = new CartPage(page);
+    test('standard user should see selected products in the cart', async ({loginPage, inventoryPage, cartPage}) =>{
 
         await loginPage.goto();
         await loginPage.login(

@@ -1,14 +1,10 @@
-import {test} from '@playwright/test';
-import {LoginPage} from "../pages/LoginPage";
 import {users} from "../test-data/users";
 import { errorMessages } from "../test-data/errorMessages";
+import {test} from '../fixtures/testFixtures';
 
 test.describe('Expected errors in login page', () =>{
 
-    test ('locked out user should not be able to login', async ({page})=>{
-
-         const loginPage = new LoginPage (page);
-
+    test ('locked out user should not be able to login', async ({loginPage})=>{
 
          await loginPage.goto();
          await loginPage.login(
@@ -20,10 +16,9 @@ test.describe('Expected errors in login page', () =>{
 
     });
 
-    test ('not registered usershould not be able to login',async ({page}) =>{
+    test ('not registered usershould not be able to login',async ({loginPage}) =>{
 
-        const loginPage = new LoginPage (page);
-
+     
         await loginPage.goto();
         await loginPage.login(
             users.notRegisteredUser.username,
