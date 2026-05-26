@@ -1,6 +1,4 @@
-import {expect} from '@playwright/test';
 import {test} from '../fixtures/testFixtures';
-import {LoginPage} from "../pages/LoginPage";
 import {users} from "../test-data/users";
 
 test.describe('SauceDemo Login', () => {
