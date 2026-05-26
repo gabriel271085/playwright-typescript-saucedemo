@@ -1,4 +1,4 @@
-import {Locator, Page} from "@playwright/test";
+import {Locator, Page, expect} from "@playwright/test";
 
 export class LoginPage {
     readonly page: Page;
@@ -28,5 +28,10 @@ export class LoginPage {
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
+    }
+
+    async expectLoginErrorMessage (expectedMessage: string): Promise <void> {
+
+        await expect(this.errorMessage).toHaveText(expectedMessage)
     }
 }

@@ -7,6 +7,11 @@ export const users = {
   lockedUser: {
     username: 'locked_out_user',
     password: 'secret_sauce'
-    }   
+    },
+
+  notRegisteredUser:{
+    username: 'gabriel_cayoja',
+    password: 'secret_sauce'
+  }   
 
 };
