@@ -7,7 +7,7 @@ import {products} from "../test-data/products";
 
 test.describe('Cart Functionality', () => {
 
-    test('standard user should see selected products in the cart', async ({loginPage, inventoryPage, cartPage}) =>{
+    test('@smoke standard user should see selected products in the cart', async ({loginPage, inventoryPage, cartPage}) =>{
 
         await loginPage.goto();
         await loginPage.login(

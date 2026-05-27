@@ -6,7 +6,7 @@ import {checkoutData} from "../test-data/checkoutData";
 
 test.describe('Checkout Flow', () =>{
 
-    test('standard user should complete checkout successfully', async ({loginPage, inventoryPage, cartPage, checkoutCompletePage, checkoutInformationPage, checkoutOverviewPage}) =>{
+    test('@e2e standard user should complete checkout successfully', async ({loginPage, inventoryPage, cartPage, checkoutCompletePage, checkoutInformationPage, checkoutOverviewPage}) =>{
 
         await test.step('User logs in successfully', async () => {
 

@@ -4,7 +4,7 @@ import {test} from '../fixtures/testFixtures';
 
 test.describe('Expected errors in login page', () =>{
 
-    test ('locked out user should not be able to login', async ({loginPage})=>{
+    test ('@smoke locked out user should not be able to login', async ({loginPage})=>{
 
          await loginPage.goto();
          await loginPage.login(
@@ -16,7 +16,7 @@ test.describe('Expected errors in login page', () =>{
 
     });
 
-    test ('not registered usershould not be able to login',async ({loginPage}) =>{
+    test ('@smoke not registered usershould not be able to login',async ({loginPage}) =>{
 
      
         await loginPage.goto();
